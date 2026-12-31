@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">혜숙이네기상예보</string>
+
+    <string name="widget_three_city_label">혜숙이네기상예보 (3도시 한눈에)</string>
+    <string name="widget_detail_label">혜숙이네기상예보 (상세)</string>
+    <string name="widget_three_city_desc">군산·전주·익산 현재 기온과 날씨, 비·눈 여부를 한눈에 보여 줍니다. 도시 칸을 누르면 그 도시로 앱이 열립니다.</string>
+    <string name="widget_detail_desc">선택한 도시(군산·전주·익산)의 기온·체감온도·날씨·비·눈 시작/종료·미세먼지를 자세히 보여 줍니다.</string>
+
+    <string name="city_gunsan">군산</string>
+    <string name="city_jeonju">전주</string>
+    <string name="city_iksan">익산</string>
+
+    <string name="badge_rain">비</string>
+    <string name="badge_snow">눈</string>
+    <string name="badge_sleet">눈비</string>
+
+    <string name="refresh_desc">새로고침</string>
+    <string name="splash_subtitle">군산 · 전주 · 익산 날씨</string>
+</resources>

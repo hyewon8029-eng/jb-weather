@@ -1,0 +1,59 @@
+[1] 실시간 Open-Meteo 응답 파싱 (위젯과 동일한 URL·파라미터)
+  LIVE 군산(gunsan): temp=-4.0 feels=-11.6 code=75 label=강한 눈 short=눈 icon=snow precip[now/snow]=지금 눈 · 05:15 그침 air=좋음 PM2.5 5.1
+  PASS  live gunsan forecast parsed (temp, label, icon, precipLine)  → code=75
+  PASS  live gunsan air quality  → 좋음 PM2.5 5.1
+  LIVE 전주(jeonju): temp=-5.0 feels=-11.2 code=71 label=약한 눈 short=눈 icon=snow precip[now/snow]=지금 눈 · 04:15 그침 air=좋음 PM2.5 5.0
+  PASS  live jeonju forecast parsed (temp, label, icon, precipLine)  → code=71
+  PASS  live jeonju air quality  → 좋음 PM2.5 5.0
+  LIVE 익산(iksan): temp=-4.8 feels=-11.0 code=71 label=약한 눈 short=눈 icon=snow precip[now/snow]=지금 눈 · 04:15 그침 air=좋음 PM2.5 5.1
+  PASS  live iksan forecast parsed (temp, label, icon, precipLine)  → code=71
+  PASS  live iksan air quality  → 좋음 PM2.5 5.1
+  PASS  live: 3개 도시 모두 파싱
+[2] 합성 JSON (강수 시작/종료·문구·미세먼지 등급)
+  PASS  now snow state  → actual=now
+  PASS  now snow kind  → actual=snow
+  PASS  now snow line  → actual=지금 눈 · 06:15 그침
+  PASS  temp -1.2 → −1°  → actual=−1°
+  PASS  feels -4.3 → −4°  → actual=−4°
+  PASS  label 73  → actual=눈
+  PASS  shortWord 73  → actual=눈
+  PASS  icon 73 night → snow  → actual=snow
+  PASS  isDay false  → actual=false
+  PASS  now rain state  → actual=now
+  PASS  now rain kind  → actual=rain
+  PASS  now rain line (hourly 종료 11:00)  → actual=지금 비 · 11:00 그침
+  PASS  temp 8.4 → 8°  → actual=8°
+  PASS  soon snow state  → actual=soon
+  PASS  soon snow kind  → actual=snow
+  PASS  soon snow line  → actual=06:00 눈 시작 · 06:45 그침
+  PASS  none state  → actual=none
+  PASS  none kind  → actual=null
+  PASS  none line  → actual=비·눈 소식 없음
+  PASS  icon code1 day → sun  → actual=sun
+  PASS  temp 12.6 → 13°  → actual=13°
+  PASS  soon rain next-day state  → actual=soon
+  PASS  soon rain next-day kind  → actual=rain
+  PASS  soon rain next-day line  → actual=내일 00:00 비 시작 · 내일 00:30 그침
+  PASS  now sleet state  → actual=now
+  PASS  now sleet kind  → actual=sleet
+  PASS  now sleet line  → actual=지금 진눈깨비 · 09:30 그침
+[3] 미세먼지 등급 경계 (PM2.5)
+  PASS  pm2.5 10.0 → 좋음  → actual=좋음/good
+  PASS  pm2.5 15.0 → 좋음  → actual=좋음/good
+  PASS  pm2.5 15.1 → 보통  → actual=보통/normal
+  PASS  pm2.5 35.0 → 보통  → actual=보통/normal
+  PASS  pm2.5 36.0 → 나쁨  → actual=나쁨/bad
+  PASS  pm2.5 75.0 → 나쁨  → actual=나쁨/bad
+  PASS  pm2.5 75.1 → 매우나쁨  → actual=매우나쁨/worst
+[4] 기타 문구
+  PASS  fmtTemp 0  → actual=0°
+  PASS  fmtTemp -0.4  → actual=0°
+  PASS  fmtTemp NaN  → actual=—
+  PASS  condLabel 95  → actual=뇌우
+  PASS  shortWord 3  → actual=흐림
+  PASS  shortWord 2  → actual=구름 조금
+  PASS  hm()  → actual=06:15
+  PASS  indexOf jeonju  → actual=1
+  PASS  indexOf 없음  → actual=-1
+
+RESULT: passed=50 failed=0

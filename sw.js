@@ -1,7 +1,7 @@
 /* 전북 날씨 서비스 워커 — 앱 셸 오프라인 캐시 + API network-first + 타일 캐시 */
 'use strict';
 
-var VERSION = 'jbw-v1.0.0';
+var VERSION = 'jbw-v1.0.1';
 var SHELL_CACHE = VERSION + '-shell';
 var API_CACHE = VERSION + '-api';
 var TILE_CACHE = VERSION + '-tiles';

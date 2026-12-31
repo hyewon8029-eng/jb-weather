@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>혜숙이네기상예보 — 오프라인</title>
+<style>
+  :root { --bg:#0d121b; --card:#0f172a; --line:#1e293b; --text:#f1f5f9; --muted:#94a3b8; --dim:#64748b; --accent:#60a5fa; --amber:#fbbf24; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: radial-gradient(120% 80% at 50% 0%, #16233a 0%, var(--bg) 58%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Noto Sans KR", "Malgun Gothic", Roboto, sans-serif;
+    display: flex; align-items: center; justify-content: center;
+    padding: 28px 22px calc(28px + env(safe-area-inset-bottom));
+    word-break: keep-all;
+  }
+  main { width: 100%; max-width: 380px; text-align: center; }
+  .icon-wrap {
+    width: 92px; height: 92px; margin: 0 auto 20px; border-radius: 26px;
+    box-shadow: 0 14px 34px rgba(0,0,0,.45); overflow: hidden; background: var(--card);
+  }
+  .icon-wrap img { width: 100%; height: 100%; display: block; }
+  h1 { font-size: 20px; line-height: 1.35; font-weight: 700; margin: 0 0 10px; letter-spacing: -0.01em; }
+  p { margin: 0; font-size: 14px; line-height: 1.65; color: var(--muted); }
+  .retry {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    margin-top: 26px; min-height: 50px; padding: 0 30px; border-radius: 999px;
+    background: var(--accent); color: #06111f; font-size: 15px; font-weight: 700;
+    text-decoration: none; box-shadow: 0 10px 26px rgba(96,165,250,.28);
+  }
+  .retry:active { transform: scale(.97); background: #7db7fb; }
+  .card {
+    margin-top: 26px; padding: 14px 16px; border-radius: 18px;
+    background: rgba(15,23,42,.82); border: 1px solid var(--line); text-align: left;
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); margin-top: 6px; flex: none; }
+  .card p { font-size: 12.5px; color: var(--muted); }
+  .card b { color: #e2e8f0; font-weight: 600; }
+  .foot { margin-top: 20px; font-size: 11px; color: var(--dim); letter-spacing: .02em; }
+</style>
+</head>
+<body>
+<main>
+  <div class="icon-wrap"><img src="icon-192.png" alt="혜숙이네기상예보"></div>
+  <h1>인터넷 연결을 확인해 주세요</h1>
+  <p>지금 네트워크에 연결되어 있지 않아<br>날씨를 불러오지 못했어요.<br>연결된 뒤 아래 버튼을 눌러 다시 시도해 주세요.</p>
+  <a class="retry" id="retryBtn" href="https://hyewon8029-eng.github.io/jb-weather/">다시 시도</a>
+  <div class="card">
+    <span class="dot"></span>
+    <p><b>홈 화면 위젯</b>은 마지막으로 받아 둔 날씨를 <b>“오프라인 · 시각”</b> 표시와 함께 그대로 보여 줍니다.<br>위젯의 새로고침 버튼을 누르면 연결된 순간 바로 새 날씨로 바뀝니다.</p>
+  </div>
+  <p class="foot">광고 없음 · 추적 없음 · 개인용</p>
+</main>
+<script>
+(function () {
+  'use strict';
+  var btn = document.getElementById('retryBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function (e) {
+    try {
+      if (window.OfflineBridge && typeof window.OfflineBridge.retry === 'function') {
+        e.preventDefault();
+        window.OfflineBridge.retry();
+      }
+    } catch (err) { /* 다리 없으면 기본 링크 이동 */ }
+  });
+})();
+</script>
+</body>
+</html>

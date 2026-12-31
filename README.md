@@ -1,10 +1,12 @@
-# 전북 날씨 — 군산·전주·익산 (jb-weather)
+# 혜숙이네기상예보 — 군산·전주·익산 (jb-weather)
 
 광고 0원 · API 키 0원 · 서버비 0원인 개인용 날씨 PWA. 군산·전주·익산 세 도시만 다룬다.
 순수 정적 파일(HTML/CSS/JS)이라 GitHub Pages에서 그대로 열린다.
+앱 이름은 **혜숙이네기상예보**이며, 안드로이드 설치용 APK(`kr.jbweather.app`)와 홈 화면 위젯 2종이 함께 들어 있다 → [`android/README.md`](android/README.md)
 
 - 라이브: https://hyewon8029-eng.github.io/jb-weather/
 - 저장소: https://github.com/hyewon8029-eng/jb-weather
+- APK 릴리스: https://github.com/hyewon8029-eng/jb-weather/releases
 
 ## 화면 구성
 - 상단 `군산 | 전주 | 익산` 탭 + 좌우 스와이프(가로 스크롤 스냅) 전환, 우상단 새로고침 버튼
@@ -52,6 +54,8 @@
 index.html · styles.css · app.js · radar.js · sw.js · manifest.webmanifest
 vendor/leaflet/        Leaflet 1.9.4 (오프라인 포함)
 icons/                 icon-192 · icon-512 · icon-maskable-512 · apple-touch-icon · favicon
+android/               안드로이드 앱(WebView) + 홈 화면 위젯 2종 프로젝트·빌드 스크립트·키스토어 (android/README.md)
+release/               빌드된 APK·VERIFY.txt (로컬 산출물, 저장소에는 올리지 않음)
 shots/                 검증 스크린샷(390×844)
 _verify/               로컬 검증 스크립트·결과(저장소에는 올리지 않음)
 ```

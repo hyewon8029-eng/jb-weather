@@ -1,3 +1,7 @@
 _verify/
 shots/_*
 .DS_Store
+release/
+android/.build/
+android/tools/logic-test/json-*.jar
+__pycache__/

@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 4×2 · 선택 도시 상세 위젯 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/detail_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_widget_card"
+    android:orientation="vertical"
+    android:paddingLeft="14dp"
+    android:paddingTop="12dp"
+    android:paddingRight="12dp"
+    android:paddingBottom="10dp">
+
+    <!-- 상단: 도시 탭 + 새로고침 -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="start|center_vertical"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tab_gunsan"
+                style="@style/WDetailTab"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/city_gunsan" />
+
+            <TextView
+                android:id="@+id/tab_jeonju"
+                style="@style/WDetailTab"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="4dp"
+                android:text="@string/city_jeonju" />
+
+            <TextView
+                android:id="@+id/tab_iksan"
+                style="@style/WDetailTab"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="4dp"
+                android:text="@string/city_iksan" />
+        </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/btn_refresh_detail"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_gravity="end|center_vertical"
+            android:background="@drawable/bg_widget_refresh"
+            android:contentDescription="@string/refresh_desc"
+            android:padding="6dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_widget_refresh" />
+    </FrameLayout>
+
+    <!-- 현재 기온 · 체감 · 날씨 + 아이콘 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tv_detail_temp"
+                style="@style/WDetailTemp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="—" />
+
+            <TextView
+                android:id="@+id/tv_detail_feels"
+                style="@style/WDetailFeels"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:text="체감 —" />
+
+            <TextView
+                android:id="@+id/tv_detail_word"
+                style="@style/WDetailWord"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:text="불러오는 중…" />
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/iv_detail_icon"
+            android:layout_width="58dp"
+            android:layout_height="58dp"
+            android:layout_gravity="top|end"
+            android:layout_marginTop="4dp"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_wd_unknown" />
+    </LinearLayout>
+
+    <!-- 비·눈 시작/종료 한 줄 요약 -->
+    <TextView
+        android:id="@+id/tv_detail_precip"
+        style="@style/WDetailPrecip"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="날씨를 불러오는 중…" />
+
+    <!-- 미세먼지 · 갱신 시각 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tv_detail_dust"
+            style="@style/WDetailDust"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="미세먼지 —" />
+
+        <TextView
+            android:id="@+id/tv_detail_updated"
+            style="@style/WDetailUpdated"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="8dp"
+            android:text="불러오는 중…" />
+    </LinearLayout>
+</LinearLayout>
