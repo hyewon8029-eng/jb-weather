@@ -101,6 +101,14 @@ JAVA_HOME=$JAVA_HOME ./android/tools/logic-test/run.sh
 `WeatherFetcher.java`·`CitySnapshot.java` 를 **그대로** 컴파일해(Android 의존 4개 스텁만 대체) 실제 Open-Meteo 응답과 합성 JSON 으로 검증한다(결과 예시: `tools/logic-test/RESULT.txt`).
 실응답 파싱(3도시 예보+대기질), 지금 눈/비의 종료 시각(m15·hourly 경로), 곧 시작(눈·비·자정 넘김이면 "내일 …"), 비·눈 없음, 진눈깨비, 기온 표기(−1°), PM2.5 등급 경계 15/35/75, 문구 매핑 등 50개 항목.
 
+## GitHub Actions (CI)
+
+`.github/workflows/build-apk.yml` 이 저장소에 있으면 `android/**` 변경 푸시 또는 수동 실행(`workflow_dispatch`) 때마다
+ubuntu-latest 에서 같은 `build_apk.sh` 로 빌드·검증하고 APK 아티팩트를 올린다.
+이 저장소에서는 Pickle 의 GitHub App 토큰에 workflow 파일 푸시 권한이 없어(`refusing to allow a GitHub App to create or update workflow ... without workflows permission`),
+워크플로 파일은 브라우저(GitHub 웹 편집기)로 커밋했고 같은 내용의 사본을 `android/ci/build-apk.yml` 에 둔다.
+워크플로의 `publish_release` 입력을 true 로 수동 실행할 때만 릴리스 자산을 덮어쓴다(일반 푸시 빌드는 아티팩트만).
+
 ## 다시 빌드 · 배포 순서
 
 1. `python3 android/tools/make_assets.py` (아이콘·미리보기 바뀌었을 때만)
