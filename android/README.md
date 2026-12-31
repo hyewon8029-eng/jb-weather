@@ -107,7 +107,7 @@ JAVA_HOME=$JAVA_HOME ./android/tools/logic-test/run.sh
 ubuntu-latest 에서 같은 `build_apk.sh` 로 빌드·검증하고 APK 아티팩트를 올린다.
 이 저장소에서는 Pickle 의 GitHub App 토큰에 workflow 파일 푸시 권한이 없어(`refusing to allow a GitHub App to create or update workflow ... without workflows permission`),
 워크플로 파일은 브라우저(GitHub 웹 편집기)로 커밋했고 같은 내용의 사본을 `android/ci/build-apk.yml` 에 둔다.
-워크플로의 `publish_release` 입력을 true 로 수동 실행할 때만 릴리스 자산을 덮어쓴다(일반 푸시 빌드는 아티팩트만).
+워크플로(`android/ci/build-apk.yml` 과 같은 내용)는 `bash android/ci/run_ci.sh` 한 줄로 SDK 확인 → `build_apk.sh` → VERIFY.txt 출력 → 위젯 로직 JVM 테스트(참고) → `release/` 아티팩트 업로드를 수행한다. 릴리스 자산은 자동으로 건드리지 않는다.
 
 ## 다시 빌드 · 배포 순서
 
